@@ -1,0 +1,28 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heavy-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: heavy-app
+  template:
+    metadata:
+      labels:
+        app: heavy-app
+    spec:
+      containers:
+        - name: flask
+          image: heavy-load-app:v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "64Mi"
+            limits:
+              cpu: "1000m"
+              memory: "256Mi"
